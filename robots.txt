@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manhlux.id.vn/sitemap.xml
