@@ -1,0 +1,100 @@
+{
+ "gallery": [
+  {
+   "f": "hero.jpg",
+   "alt": "Rạp cưới rèm đỏ, trần đèn lấp lánh",
+   "cat": "Rạp rèm đỏ"
+  },
+  {
+   "f": "g1.jpg",
+   "alt": "Rạp cưới trang trí rèm và đèn",
+   "cat": "Rạp rèm đỏ"
+  },
+  {
+   "f": "g2.jpg",
+   "alt": "Dãy bàn tiệc dưới trần rèm đỏ",
+   "cat": "Rạp rèm đỏ"
+  },
+  {
+   "f": "hall.jpg",
+   "alt": "Rạp cưới sàn gạch hoa, trần rèm trắng đỏ",
+   "cat": "Rạp rèm trắng"
+  },
+  {
+   "f": "grass.jpg",
+   "alt": "Rạp cưới dựng trên sân cỏ",
+   "cat": "Rạp rèm trắng"
+  },
+  {
+   "f": "truss2.jpg",
+   "alt": "Khung rạp cưới thi công ngoài trời",
+   "cat": "Rạp rèm trắng"
+  },
+  {
+   "f": "den.jpg",
+   "alt": "Đèn chùm pha lê trang trí trần rạp",
+   "cat": "Rạp rèm trắng"
+  },
+  {
+   "f": "g3.jpg",
+   "alt": "Sân khấu cưới màn LED",
+   "cat": "Sân khấu & LED"
+  },
+  {
+   "f": "led.jpg",
+   "alt": "Sân khấu ánh sáng laser xanh",
+   "cat": "Sân khấu & LED"
+  },
+  {
+   "f": "stage.jpg",
+   "alt": "Sân khấu cưới có màn LED và bàn tiệc",
+   "cat": "Sân khấu & LED"
+  },
+  {
+   "f": "cong.jpg",
+   "alt": "Cổng cưới nơ đỏ và hoa",
+   "cat": "Cổng & bàn ghế"
+  },
+  {
+   "f": "g4.jpg",
+   "alt": "Cổng cưới trước nhà",
+   "cat": "Cổng & bàn ghế"
+  },
+  {
+   "f": "tables.jpg",
+   "alt": "Bàn tiệc cưới ghế trắng",
+   "cat": "Cổng & bàn ghế"
+  },
+  {
+   "f": "chairs.jpg",
+   "alt": "Ghế tiệc cưới màu trắng",
+   "cat": "Cổng & bàn ghế"
+  }
+ ],
+ "works": [
+  {
+   "f": "g1.jpg",
+   "alt": "Rạp cưới trang trí rèm và đèn"
+  },
+  {
+   "f": "g2.jpg",
+   "alt": "Dãy bàn tiệc dưới trần rèm đỏ"
+  },
+  {
+   "f": "g3.jpg",
+   "alt": "Sân khấu cưới màn LED"
+  },
+  {
+   "f": "g4.jpg",
+   "alt": "Cổng cưới trước nhà"
+  },
+  {
+   "f": "grass.jpg",
+   "alt": "Rạp cưới trên sân cỏ"
+  },
+  {
+   "f": "tables.jpg",
+   "alt": "Bàn tiệc cưới ghế trắng"
+  }
+ ]
+}
