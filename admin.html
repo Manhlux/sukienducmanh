@@ -1,26 +1,22 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Quản lý ảnh – Sự Kiện Đức Mạnh</title>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Admin – Sự Kiện Đức Mạnh</title>
 <style>
-*{box-sizing:border-box}body{font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;background:#faf6ee;color:#4a3426;margin:0;padding:16px 14px 110px}
-.w{max-width:760px;margin:0 auto}h1{font-size:26px;margin:6px 0 2px;color:#2e1f16}h2{font-size:19px;margin:0 0 10px;color:#2e1f16}
-.c{background:#fffdf8;border:1px solid #e8dcc6;border-radius:12px;padding:16px;margin:14px 0}
-input,select,button{font:inherit}input[type=text],input[type=password],select{width:100%;padding:10px;border:1px solid #d9c9a8;border-radius:8px;background:#fff;color:#2e1f16}
-button{border:0;border-radius:999px;padding:10px 20px;background:#c9a96e;color:#2e1f16;font-weight:600;cursor:pointer}button.s{background:#eadfc9;padding:6px 12px}button.d{background:#f3d6d2;color:#8a1c12;padding:6px 12px}button:disabled{opacity:.5}
-.t{display:flex;gap:8px;margin-bottom:8px}.t button{flex:1;background:#eadfc9}.t button.on{background:#c9a96e}
-.it{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e8dcc6}.it img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#eadfc9}
-.it .r{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.it input,.it select{margin-bottom:6px;padding:7px}
-#st{position:fixed;left:0;right:0;bottom:0;background:#2e1f16;color:#f3e6c9;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-small{color:#7a6a5c}
-</style></head><body><div class="w">
-<h1>Quản lý ảnh website</h1><small>Sự Kiện Đức Mạnh · chỉ bạn dùng, cần mã truy cập GitHub</small>
-<div class="c" id="lg"><h2>1. Kết nối</h2><input type="password" id="tk" placeholder="Dán mã truy cập GitHub (github_pat_...)" autocomplete="off"><p><button id="cn">Kết nối</button> <button class="s" id="ex">Thoát</button></p><small>Mã được lưu trên trình duyệt này, không gửi đi đâu ngoài GitHub.</small></div>
-<div id="ap" hidden>
-<div class="c"><h2>2. Thêm ảnh mới</h2>
-<div class="t"><button id="tg" class="on">Thư viện mẫu</button><button id="tw">Công trình</button></div>
-<input type="file" id="fl" accept="image/*" multiple>
-<p id="cw"><input type="text" id="ct" list="cl" placeholder="Danh mục (ví dụ: Rạp rèm đỏ)"><datalist id="cl"></datalist></p>
-<p><input type="text" id="cp" placeholder="Mô tả ngắn (không bắt buộc)"></p>
-<button id="up">Tải ảnh lên</button> <small>Ảnh được thu nhỏ tối đa 1600px để web tải nhanh, không phóng to ảnh nhỏ.</small></div>
-<div class="c"><h2>3. Danh sách ảnh</h2><div class="t"><button id="lg1" class="on">Thư viện mẫu</button><button id="lw1">Công trình</button></div><div id="ls"></div></div>
-</div></div>
-<div id="st"><span id="msg">Chưa kết nối</span><button id="sv" disabled>Lưu thay đổi</button></div>
-<script src="admin.js"></script></body></html>
+:root{--bg:#faf6ee;--card:#fffdf8;--pri:#c9a96e;--pri2:#a8843f;--text:#2e1f16;--muted:#7a6a5c;--line:#e8dcc6;--bad:#d93a3a;--ok:#1f9d57}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at top,#f1e6d0,var(--bg) 55%) fixed;color:var(--text);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 40px}.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top h1{margin:0;font-size:20px;color:var(--pri2);flex:1}
+.live{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600}button.pri{background:linear-gradient(135deg,#d8b97c,#c9a96e);border:none}button.bad{color:var(--bad)}button:disabled{opacity:.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px rgba(90,60,20,.06)}h2{margin:0 0 10px;font-size:14px;letter-spacing:.5px;color:var(--pri2)}
+input,select{width:100%;padding:11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+#login{max-width:380px;margin:12vh auto 0}#login label{font-size:13px;font-weight:600}#err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1}.tabs button.on{background:var(--pri);border-color:var(--pri)}
+.it{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.it img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#eadfc9}
+.it .r{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.muted{color:var(--muted);font-size:13px}.hide{display:none!important}
+#msg{position:fixed;left:0;right:0;bottom:0;background:#2e1f16;color:#f3e6c9;padding:11px 16px;font-size:14px}
+</style></head><body><div class="wrap">
+<div id="login" class="card"><h2>ĐĂNG NHẬP ADMIN</h2><label>Email</label><input id="em" type="email" autocomplete="username"><label>Mật khẩu</label><input id="pw" type="password" autocomplete="current-password"><button class="pri" id="go" style="width:100%;padding:12px">Đăng nhập</button><div id="err"></div></div>
+<div id="app" class="hide"><div class="top"><h1>QUẢN LÝ ẢNH</h1><span class="live"><i class="dot"></i>Sự Kiện Đức Mạnh</span><button id="out">Đăng xuất</button></div>
+<div class="card"><h2>THÊM ẢNH MỚI</h2><div class="tabs"><button id="tg" class="on">Thư viện mẫu</button><button id="tw">Công trình</button></div>
+<input type="file" id="fl" accept="image/*" multiple><div id="cw"><input id="ct" list="cl" placeholder="Danh mục (ví dụ: Rạp rèm đỏ)"><datalist id="cl"></datalist></div><input id="cp" placeholder="Mô tả ngắn (không bắt buộc)">
+<p><button class="pri" id="up">Tải ảnh lên</button> <span class="muted">Ảnh tự thu nhỏ tối đa 1600px cho web nhanh.</span></p></div>
+<div class="card"><h2>DANH SÁCH ẢNH</h2><div class="tabs"><button id="lg1" class="on">Thư viện mẫu</button><button id="lw1">Công trình</button></div><div id="ls"></div></div></div></div>
+<div id="msg">Sẵn sàng</div><script src="admin.js"></script></body></html>
