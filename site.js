@@ -11,3 +11,8 @@ if(gal){const cs=['Tất cả',...new Set(D.gallery.map(x=>x.cat))],ch=document.
 const show=c=>{grid.innerHTML=D.gallery.filter(x=>c=='Tất cả'||x.cat==c).map(fig).join('');[...ch.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==c))};
 cs.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);ch.appendChild(b)});show('Tất cả')}
 }).catch(()=>{});
+
+/* Ảnh trang chủ, dịch vụ, giới thiệu đã đổi trong admin */
+fetch('config.json',{cache:'no-cache'}).then(r=>r.json()).then(C=>fetch(C.url+'/rest/v1/photos?kind=eq.site&select=*',{headers:{apikey:C.key},cache:'no-cache'})).then(r=>r.ok?r.json():[]).then(R=>R.forEach(x=>{
+const i=document.querySelector('img[data-s="'+x.cat+'"]');if(!i)return;i.src=x.src;
+const t=i.parentNode.querySelector('span');if(t&&x.alt){t.textContent=x.alt;i.alt=x.alt}})).catch(()=>{});

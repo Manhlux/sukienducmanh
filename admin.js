@@ -7,6 +7,7 @@ if(!r.ok){let t='';try{t=(await r.json()).message}catch(e){}throw new Error(r.st
 async function load(){rows=await(await call('/rest/v1/photos?select=*&order=pos.asc')).json();$('login').classList.add('hide');$('app').classList.remove('hide');draw();st('Đã đăng nhập')}
 const list=()=>rows.filter(x=>x.kind==cur);
 function draw(){
+drawSlots();
 $('cl').innerHTML=[...new Set(rows.filter(x=>x.kind=='gallery').map(x=>x.cat))].map(c=>'<option value="'+String(c).replace(/"/g,'&quot;')+'">').join('');
 $('cw').classList.toggle('hide',cur!='gallery');$('tg').className=$('lg1').className=cur=='gallery'?'on':'';$('tw').className=$('lw1').className=cur=='works'?'on':'';
 const L=list();$('ls').innerHTML=L.length?'':'<p class="muted">Chưa có ảnh.</p>';
@@ -35,3 +36,22 @@ $('pw').onkeydown=e=>{if(e.key=='Enter')$('go').click()};
 $('out').onclick=()=>{localStorage.removeItem('adm_rt');S=null;location.reload()};
 fetch('config.json',{cache:'no-cache'}).then(r=>r.json()).then(async c=>{C=c;if(!C.url){$('err').textContent='Chưa điền config.json (url, key).';$('go').disabled=true;return}
 const rt=localStorage.getItem('adm_rt');if(rt){try{await auth({refresh_token:rt},'refresh_token');await load()}catch(e){localStorage.removeItem('adm_rt')}}}).catch(()=>{$('err').textContent='Không đọc được config.json'});
+
+const SL=[['i2','Trang chủ: ô Rạp cưới','hall','Rạp cưới'],['i3','Trang chủ: ô Bàn ghế','chairs','Bàn ghế'],['i4','Trang chủ: ô Sân khấu','stage','Sân khấu'],['i5','Trang chủ: ô Màn LED','led','Màn LED'],
+['i1','Trang chủ: ảnh bìa lớn','hero'],['i6','Trang chủ: mẫu rạp 1','g1'],['i7','Trang chủ: mẫu rạp 2','g2'],['i8','Trang chủ: mẫu rạp 3','grass'],
+['d1','Dịch vụ: Rạp cưới 1','hall'],['d2','Dịch vụ: Rạp cưới 2','truss2'],['d3','Dịch vụ: Bàn ghế 1','chairs'],['d4','Dịch vụ: Bàn ghế 2','tables'],['d5','Dịch vụ: Sân khấu 1','stage'],['d6','Dịch vụ: Sân khấu 2','cong'],['d7','Dịch vụ: Màn LED 1','led'],['d8','Dịch vụ: Màn LED 2','g3'],['g1','Giới thiệu: ảnh lớn','g4']];
+async function saveSlot(id,data){const x=rows.find(r=>r.kind=='site'&&r.cat==id);
+const r=await(await call('/rest/v1/photos'+(x?'?id=eq.'+x.id:''),{method:x?'PATCH':'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({kind:'site',cat:id,pos:0,...data})})).json();
+if(x)Object.assign(x,r[0]);else rows.push(r[0])}
+const dropFile=async src=>{const m=String(src).split('/object/public/photos/')[1];if(m)await call('/storage/v1/object/photos/'+m,{method:'DELETE'}).catch(()=>{})};
+function drawSlots(){$('sl').innerHTML='';SL.forEach(([id,label,file,title])=>{
+const x=rows.find(r=>r.kind=='site'&&r.cat==id),def=file+'.jpg',src=x?x.src:def,d=document.createElement('div');d.className='it';
+d.innerHTML='<img src="'+src+'" alt="" loading="lazy"><div><b>'+label+'</b>'+(title?'<input placeholder="Tên ô">':'')+'<input type="file" accept="image/*">'+(x?'<div class="r"><button class="bad">Xóa, về ảnh gốc</button></div>':'')+'</div>';
+const f=d.querySelector('[type=file]'),n=d.querySelector('[placeholder]'),del=d.querySelector('button');
+const run=async fn=>{try{st('Đang lưu...');await fn();draw();st('Đã lưu')}catch(e){st('Lỗi: '+e.message)}};
+f.onchange=()=>run(async()=>{const name=id+'-'+Date.now().toString(36)+'.jpg';
+await call('/storage/v1/object/photos/'+name,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:await shrink(f.files[0])});
+await saveSlot(id,{src:C.url+'/storage/v1/object/public/photos/'+name,alt:n?n.value:null});await dropFile(src)});
+if(n){n.value=(x&&x.alt)||title;n.onchange=()=>run(()=>saveSlot(id,{src,alt:n.value}))}
+if(del)del.onclick=()=>{if(confirm('Bỏ ảnh/tên đã đổi, về ảnh gốc?'))run(async()=>{await call('/rest/v1/photos?id=eq.'+x.id,{method:'DELETE'});await dropFile(x.src);rows=rows.filter(r=>r!==x)})};
+$('sl').appendChild(d)})}
