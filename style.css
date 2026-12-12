@@ -57,3 +57,7 @@ h1{font-size:clamp(42px,10vw,78px)}h2{font-size:clamp(32px,7vw,48px)}h3{font-siz
 .zl::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #0068ff;animation:wave 1.8s infinite}
 @keyframes ring{0%,50%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-16deg)}10%,20%,30%{transform:rotate(16deg)}35%{transform:rotate(0)}}
 @keyframes wave{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.shop{display:flex;justify-content:flex-end;padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.shop a{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 10px;min-height:40px;padding:6px 16px;border:1.5px solid var(--champ);border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}
+.shop b{color:var(--ink);font-weight:600}
+.hero{min-height:calc(100svh - 155px)}
